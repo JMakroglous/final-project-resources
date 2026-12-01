@@ -39,17 +39,35 @@ async function fetchMovies(searchTerm) {
 
 function displayMovies(movies) {
   if (!moviesGrid) return;
+  const localPosters = {
+    "Avengers: Age of Ultron": [
+      "./assets/Avengers1.jpg",
+      "./assets/Avengers3.jpg",
+      "./assets/Avengers4.jpg",
+      "./assets/Avengers5.jpg",
+      "./assets/Avengers6.jpg",
+      "./assets/Avengers7.jpg",
+    ],
+  };
 
   moviesGrid.innerHTML = movies
-    .map(
-      (movie) => `
-    <article>
-      <h3>${movie.Title}</h3>
-      ${movie.Poster && movie.Poster !== "N/A" ? `<img src="${movie.Poster}" alt="${movie.Title}">` : ""}
-      <p>${movie.Year}</p>
-    </article>
-  `,
-    )
+    .map((movie) => {
+      const poster =
+        localPosters[movie.Title]?.[0] ||
+        (movie.Poster && movie.Poster !== "N/A" ? movie.Poster : null);
+
+      return `
+        <article class="movie-card">
+          ${
+            poster
+              ? `<img class="movie-card__img" src="${poster}" alt="Poster for ${movie.Title}">`
+              : `<div class="movie-card__poster-placeholder">No poster available</div>`
+          }
+          <h2>${movie.Title}</h2>
+          <p class="movie-card__year">${movie.Year}</p>
+        </article>
+      `;
+    })
     .join("");
 
   if (resultsInfo) {
