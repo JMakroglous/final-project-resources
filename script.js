@@ -78,11 +78,11 @@ let currentMovies = [];
 function sortMovies(sortType) {
   const sortedMovies = [...currentMovies];
   switch (sortType) {
-    case "az":
+    case "a-z":
       sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
       sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
       break;
-    case "za":
+    case "z-a":
       sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
       sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
       break;
@@ -102,11 +102,7 @@ function sortMovies(sortType) {
     sortSelect.addEventListener("change", (event) => {
       sortMovies(event.target.value);
     });
-    
-    currentMovies = movies;
-    displayMovies(currentMovies);
-
-
+    fetchMovies("Marvel");
 console.table(currentMovies);
 
 console.log(searchForm, searchInput, moviesGrid, resultsInfo, sortSelect);
