@@ -6,8 +6,6 @@ const moviesGrid = document.querySelector("#moviesGrid");
 const resultsInfo = document.querySelector("#resultsInfo");
 const sortSelect = document.querySelector("#sortSelect");
 
-let currentMovies = [];
-
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const searchTerm = searchInput.value.trim();
@@ -55,7 +53,7 @@ function displayMovies(movies) {
       const poster =
         localPosters[movie.Title]?.[0] ||
         (movie.Poster && movie.Poster !== "N/A" ? movie.Poster : null);
-
+        
       return `
         <article class="movie-card">
           ${
@@ -74,5 +72,41 @@ function displayMovies(movies) {
     resultsInfo.textContent = `${movies.length} result${movies.length === 1 ? "" : "s"}`;
   }
 }
+
+let currentMovies = [];
+
+function sortMovies(sortType) {
+  const sortedMovies = [...currentMovies];
+  switch (sortType) {
+    case "az":
+      sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
+      break;
+      sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
+      break;
+    case "za":
+      sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
+      break;
+    case "newest":
+      sortedMovies.sort((a, b) => a.Year.localeCompare(b.Year));
+      break;
+    case "oldest":
+      sortedMovies.sort((a, b) => b.Year.localeCompare(a.Year));
+      break; 
+
+  }
+
+   displayMovies(sortedMovies);
+
+}
+
+    sortSelect.addEventListener("change", (event) => {
+      sortMovies(event.target.value);
+    });
+    
+    currentMovies = movies;
+    displayMovies(currentMovies);
+
+
+console.table(currentMovies);
 
 console.log(searchForm, searchInput, moviesGrid, resultsInfo, sortSelect);
