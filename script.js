@@ -5,6 +5,7 @@ const searchInput = document.querySelector("#searchInput");
 const moviesGrid = document.querySelector("#moviesGrid");
 const resultsInfo = document.querySelector("#resultsInfo");
 const sortSelect = document.querySelector("#sortSelect");
+const spinner = document.querySelector(".spinner");
 
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -103,18 +104,33 @@ function sortMovies(sortType) {
       sortMovies(event.target.value);
     });
 
-    const spinner = document.querySelector(".spinner");
     async function fetchMovies(searchTerm) {
-      spinner.classList.add("is-visible");
-      try {
-      } catch (error) { console.error("Could not load movies:", error); moviesGrid.textContent = "could not load movies. Please try again.";
-      } finally {
-          spinner.classList.remove("is-visible");
-       }
+  spinner.classList.add("is-visible");
+
+  try {
+    const response = await fetch(
+      `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(searchTerm)}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || data.Response === "False") {
+      throw new Error(data.Error || "Unable to fetch movies");
     }
+
+    currentMovies = data.Search || [];
+    displayMovies(currentMovies);
+
+  } catch (error) {
+    console.error("Could not load movies:", error);
+    moviesGrid.textContent = "Could not load movies. Please try again.";
+
+  } finally {
+    spinner.classList.remove("is-visible");
+  }
+}
       // ... existing fetchMovies logic ...
-    
-    await fetchMovies("Marvel");
+   fetchMovies("Marvel") 
 console.table(currentMovies);
 
 console.log(searchForm, searchInput, moviesGrid, resultsInfo, sortSelect);
