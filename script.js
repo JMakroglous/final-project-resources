@@ -80,7 +80,6 @@ function sortMovies(sortType) {
   switch (sortType) {
     case "a-z":
       sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
-      sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
       break;
     case "z-a":
       sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
