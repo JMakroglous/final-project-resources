@@ -102,7 +102,19 @@ function sortMovies(sortType) {
     sortSelect.addEventListener("change", (event) => {
       sortMovies(event.target.value);
     });
-    fetchMovies("Marvel");
+
+    const spinner = document.querySelector(".spinner");
+    async function fetchMovies(searchTerm) {
+      spinner.classList.add("is-visible");
+      try {
+      } catch (error) { console.error("Could not load movies:", error); moviesGrid.textContent = "could not load movies. Please try again.";
+      } finally {
+          spinner.classList.remove("is-visible");
+       }
+    }
+      // ... existing fetchMovies logic ...
+    
+    await fetchMovies("Marvel");
 console.table(currentMovies);
 
 console.log(searchForm, searchInput, moviesGrid, resultsInfo, sortSelect);
